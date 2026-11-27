@@ -1,0 +1,15 @@
+\begin{table}[htbp]
+\caption{Default vs nested-tuned models: pooled leave-one-Euro-out MAE, RMSE and Poisson deviance (246 matches).}
+\label{tab:tuning_default_vs_tuned}
+\begin{tabular}{lrrrrrr}
+\toprule
+model & MAE default & MAE tuned & RMSE default & RMSE tuned & Deviance default & Deviance tuned \\
+\midrule
+CatBoost & 0.900 & 0.845 & 1.175 & 1.058 & 1.507 & 1.087 \\
+Elastic net & 0.819 & 0.821 & 1.031 & 1.032 & 1.050 & 1.050 \\
+Gradient boosting & 0.882 & 0.827 & 1.145 & 1.039 & 1.291 & 1.063 \\
+Random forest & 0.860 & 0.840 & 1.075 & 1.046 & 1.124 & 1.076 \\
+XGBoost & 0.914 & 0.831 & 1.194 & 1.047 & 1.566 & 1.076 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,146 @@
+library(dplyr)
+library(stringr)
+library(readr)
+library(tidyr)
+
+# read data
+euro_tr <- read.csv("EuroTraining.csv")
+euro_te <- read.csv("EuroTest.csv")
+
+url_players <- paste0(
+  "https://raw.githubusercontent.com/",
+  "guyabel/chord-uefa-ec/master/data/wiki_players.csv")
+players <- read_csv(url_players)
+
+url_comp <- paste0(
+  "https://raw.githubusercontent.com/",
+  "guyabel/chord-uefa-ec/master/data/wiki_comp.csv")
+comp <- read_csv(url_comp)
+
+head(players)
+dim(players)
+head(comp)
+dim(comp)
+
+# transformation (GroupStage)
+COVARS <- c("GDP", "MarketValue", "FifaRank", "UefaPoints", "CLPlayers")
+N_GROUP <- c(`2004` = 24L, `2008` = 24L, `2012` = 24L,
+             `2016` = 36L, `2020` = 36L, `2024` = 36L)
+FEATS_BASE <- c(COVARS, "GroupStage")
+
+prep <- function(d, set_name) {
+  required <- c("Team", "Opponent", "Year", "GroupStage", "Goals", COVARS)
+  stopifnot(all(required %in% names(d)))
+  stopifnot(nrow(d) %% 2L == 0L)
+  odd <- seq(1L, nrow(d), by = 2L)
+  even <- seq(2L, nrow(d), by = 2L)
+  stopifnot(all(as.character(d$Team[odd]) == as.character(d$Opponent[even])))
+  stopifnot(all(as.character(d$Opponent[odd]) == as.character(d$Team[even])))
+  stopifnot(all(d$Year[odd] == d$Year[even]))
+  stopifnot(all(!is.na(d$Year)), all(as.character(d$Year) %in% names(N_GROUP)))
+  
+  d$set <- set_name
+  d$side <- rep(c(1L, 2L), times = nrow(d) / 2L)
+  pair_no <- rep(seq_len(nrow(d) / 2L), each = 2L)
+  pair_year <- as.integer(d$Year[odd])
+
+  match_no_pair <- ave(pair_no[odd], pair_year, FUN = function(x) seq_along(x))
+  d$match_no <- rep(as.integer(match_no_pair), each = 2L)
+  d$match_id <- paste0(d$Year, "_", sprintf("%02d", d$match_no))
+  fixed <- as.integer(d$match_no <= unname(N_GROUP[as.character(d$Year)]))
+  d$GroupStage_fixed <- fixed
+  d
+}
+
+train <- prep(euro_tr, "train")
+test <- prep(euro_te, "test")
+if (!all(as.numeric(train$GroupStage) == train$GroupStage_fixed)) {
+  stop("Training GroupStage differs from derived tournament order; check match order.")
+}
+cat("Test GroupStage before repair:\n")
+print(table(test$GroupStage, useNA = "ifany"))
+
+test$GroupStage <- test$GroupStage_fixed
+train$GroupStage_fixed <- NULL
+test$GroupStage_fixed <- NULL
+cat("Test matches per stage after repair:\n")
+print(table(test$GroupStage) / 2)
+
+# Age difference & Age 
+players <- players %>%
+  mutate(Age = as.numeric(
+      str_extract(date_of_birth_age,"(?<=aged )\\d+")))
+players %>%
+  select(year, squad, player, Age) %>%
+  filter(is.na(Age))
+head(players)
+
+TeamAge <- players %>%
+  filter(year >= 2004, year <= 2024) %>%
+  group_by(year, squad) %>%
+  summarise(AverageAge = if (all(is.na(Age))) 
+    {NA_real_} 
+    else {mean(Age, na.rm = TRUE)},
+    N_Players = n(),
+    .groups = "drop") %>%
+  arrange(year, squad)
+
+TeamAge <- TeamAge %>%
+  mutate(squad = ifelse(
+      squad == "Republic of Ireland", "Ireland", squad)
+  )
+head(TeamAge)
+
+addage <- function(data, age_table) {
+  data %>%
+    left_join(age_table %>%
+        select(year, squad, AverageAge) %>%
+        rename(TeamAge = AverageAge),
+      by = c("Year" = "year", "Team" = "squad")) %>%
+    left_join(age_table %>%
+        select(year, squad, AverageAge) %>%
+        rename(OpponentAge = AverageAge),
+      by = c("Year" = "year", "Opponent" = "squad"))
+}
+
+eurotr <- addage(euro_tr, TeamAge)
+eurote <- addage(euro_te, TeamAge)
+
+eurotr %>%
+  filter(is.na(TeamAge) | is.na(OpponentAge)) %>%
+  distinct(Year, Team, Opponent)
+eurote %>%
+  filter(is.na(TeamAge) | is.na(OpponentAge)) %>%
+  distinct(Year, Team, Opponent)
+
+# use poisson to calculate a reference age name A0
+eurotr <- eurotr %>%
+  mutate(AgeDiff = TeamAge - OpponentAge, AgeSq = TeamAge^2 - OpponentAge^2)
+eurote <- eurote %>%
+  mutate(AgeDiff = TeamAge - OpponentAge, AgeSq = TeamAge^2 - OpponentAge^2)
+
+model_age <- glm(
+  Goals ~ AgeDiff + AgeSq + GroupStage + GDP + MarketValue + FifaRank + UefaPoints + CLPlayers,
+  data = eurotr,
+  family = poisson(link = "log")
+)
+summary(model_age)
+
+beta1 <- coef(model_age)["AgeDiff"]
+beta2 <- coef(model_age)["AgeSq"]
+
+if (is.finite(beta2) && beta2 < 0) {
+  A0 <- -beta1 / (2 * beta2)
+  print(A0)} 
+
+eurotr <- eurotr %>%
+  mutate(AgeScoreDiff =
+      (OpponentAge - A0)^2 - (TeamAge - A0)^2)
+eurote <- eurote %>%
+  mutate(AgeScoreDiff =
+      (OpponentAge - A0)^2 - (TeamAge - A0)^2)
+
+euro_tr <- euro_tr %>%
+  mutate(AgeScoreDiff = eurotr$AgeScoreDiff)
+euro_te <- euro_te %>%
+  mutate(AgeScoreDiff = eurote$AgeScoreDiff)

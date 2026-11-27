@@ -1,0 +1,22 @@
+\begin{table}[htbp]
+\caption{Deviance improvement from each new variable (positive = variable helps), un-tuned models.}
+\label{tab:newvars_deviance_improvement}
+\begin{tabular}{llrrrr}
+\toprule
+view & variable & Poisson GLM & Random forest & XGBoost & CatBoost \\
+\midrule
+add one & AgeScoreDiff & 0.0027 & 0.0041 & -0.0319 & -0.0070 \\
+add one & EloDiff & -0.0092 & -0.0122 & -0.0895 & -0.0362 \\
+add one & GoogleDiff & -0.0024 & 0.0213 & -0.0376 & -0.0275 \\
+add one & HostDifference\_1000 & 0.0019 & 0.0139 & -0.0016 & -0.0585 \\
+alone & AgeScoreDiff & -0.0015 & -0.3386 & -0.4401 & -0.3053 \\
+alone & EloDiff & 0.0987 & -0.2921 & -0.4665 & -0.2981 \\
+alone & GoogleDiff & 0.0024 & -0.1861 & -0.2869 & -0.2146 \\
+alone & HostDifference\_1000 & -0.0034 & -0.3390 & -0.4414 & -0.3597 \\
+drop one & AgeScoreDiff & 0.0025 & 0.0004 & -0.0266 & -0.0067 \\
+drop one & EloDiff & -0.0101 & -0.0029 & -0.0496 & -0.0067 \\
+drop one & GoogleDiff & -0.0049 & 0.0106 & -0.0032 & 0.0261 \\
+drop one & HostDifference\_1000 & 0.0010 & 0.0113 & 0.0558 & -0.0325 \\
+\bottomrule
+\end{tabular}
+\end{table}

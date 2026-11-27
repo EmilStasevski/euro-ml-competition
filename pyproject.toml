@@ -1,0 +1,29 @@
+[project]
+name = "euro-ml"
+version = "0.1.0"
+description = "ML battle football: predicting UEFA Euro goals with Poisson GLMs, GAMs, forests and boosting"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "numpy>=2.0",
+    "pandas>=2.2",
+    "scipy>=1.13",
+    "matplotlib>=3.9",
+    "scikit-learn>=1.5",
+    "statsmodels>=0.14.4",
+    "glum>=3.0",
+    "xgboost>=2.1",
+    "catboost>=1.2.7",
+    "pytrends>=4.9",
+]
+
+[dependency-groups]
+dev = [
+    "jupyterlab>=4.2",
+    "ipykernel>=6.29",
+    "nbconvert>=7.16",
+    "jupytext>=1.16",
+]
+
+[tool.uv]
+package = false
