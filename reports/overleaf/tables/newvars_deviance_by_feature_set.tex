@@ -1,0 +1,25 @@
+\begin{table}[htbp]
+\caption{Pooled leave-one-Euro-out Poisson deviance of un-tuned models by feature set (246 matches).}
+\label{tab:newvars_deviance_by_feature_set}
+\begin{tabular}{lrrrr}
+\toprule
+features & Poisson GLM & Random forest & XGBoost & CatBoost \\
+\midrule
+add AgeScoreDiff & 1.0439 & 1.1470 & 1.5561 & 1.4609 \\
+add EloDiff & 1.0557 & 1.1633 & 1.6137 & 1.4901 \\
+add GoogleDiff & 1.0490 & 1.1298 & 1.5619 & 1.4814 \\
+add HostDifference\_1000 & 1.0446 & 1.1373 & 1.5258 & 1.5124 \\
+all & 1.0557 & 1.1241 & 1.5727 & 1.5073 \\
+alone AgeScoreDiff & 1.1753 & 1.5123 & 1.6138 & 1.4791 \\
+alone EloDiff & 1.0751 & 1.4658 & 1.6403 & 1.4719 \\
+alone GoogleDiff & 1.1714 & 1.3598 & 1.4607 & 1.3883 \\
+alone HostDifference\_1000 & 1.1772 & 1.5127 & 1.6151 & 1.5335 \\
+course & 1.0466 & 1.1511 & 1.5242 & 1.4539 \\
+drop AgeScoreDiff & 1.0581 & 1.1245 & 1.5460 & 1.5006 \\
+drop EloDiff & 1.0456 & 1.1211 & 1.5230 & 1.5006 \\
+drop GoogleDiff & 1.0508 & 1.1347 & 1.5695 & 1.5335 \\
+drop HostDifference\_1000 & 1.0566 & 1.1354 & 1.6284 & 1.4748 \\
+stage only & 1.1738 & 1.1737 & 1.1738 & 1.1738 \\
+\bottomrule
+\end{tabular}
+\end{table}

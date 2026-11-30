@@ -1,0 +1,24 @@
+\begin{table}[htbp]
+\caption{All models (default and nested-tuned): pooled leave-one-Euro-out $R^2$ over 246 matches with 95\% bootstrap interval and paired difference to the lasso.}
+\label{tab:winner_r2_all_models}
+\begin{tabular}{llrlrl}
+\toprule
+Model & Tuned & R2 & R2 95\% CI & R2 - R2 lasso & difference 95\% CI \\
+\midrule
+Ridge & no & 0.117 & [0.057, 0.169] & 0.002 & [-0.008, +0.014] \\
+Lasso & no & 0.115 & [0.055, 0.168] & 0.000 & reference \\
+Elastic net (0.5) & no & 0.114 & [0.055, 0.167] & -0.001 & [-0.002, +0.001] \\
+Elastic net & yes & 0.114 & [0.052, 0.166] & -0.001 & [-0.010, +0.008] \\
+Poisson GLM & no & 0.106 & [0.035, 0.168] & -0.009 & [-0.028, +0.011] \\
+Gradient boosting & yes & 0.100 & [0.047, 0.145] & -0.015 & [-0.036, +0.008] \\
+Random forest & yes & 0.089 & [0.033, 0.134] & -0.026 & [-0.049, -0.001] \\
+XGBoost & yes & 0.087 & [0.036, 0.131] & -0.028 & [-0.047, -0.007] \\
+CatBoost & yes & 0.067 & [0.007, 0.118] & -0.048 & [-0.073, -0.025] \\
+Random forest & no & 0.037 & [-0.041, 0.101] & -0.078 & [-0.116, -0.043] \\
+Constant mean & no & -0.005 & [-0.014, -0.001] & -0.119 & [-0.174, -0.062] \\
+Gradient boosting & no & -0.092 & [-0.197, -0.001] & -0.207 & [-0.287, -0.129] \\
+CatBoost & no & -0.150 & [-0.242, -0.069] & -0.265 & [-0.342, -0.190] \\
+XGBoost & no & -0.187 & [-0.289, -0.101] & -0.302 & [-0.388, -0.223] \\
+\bottomrule
+\end{tabular}
+\end{table}
