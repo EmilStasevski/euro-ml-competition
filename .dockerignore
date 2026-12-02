@@ -1,0 +1,8 @@
+.git
+.venv
+**/catboost_info
+**/.ipynb_checkpoints
+my_report
+reports
+consistency
+*.pdf

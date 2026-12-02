@@ -79,3 +79,17 @@ node_modules/
 # Build artifacts
 # =========================
 target/
+
+# =========================
+# Not part of the public analysis repository
+# =========================
+# report drafts, course material, other people's reports
+my_report/
+reports/
+submission/
+consistency/
+FS2_StatisticalModels_01.pdf
+*.pdf
+# CatBoost training logs (rewritten on every run)
+catboost_info/
+**/catboost_info/

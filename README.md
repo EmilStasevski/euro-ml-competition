@@ -49,6 +49,7 @@ differences *team − opponent*.
 | `data/` | course data (`EuroTraining*.csv`, `EuroTest*.csv`); `*_Final_Google.csv` = final data with all new variables |
 | `data-engineering/google_football_share.py` | downloads Google Trends and builds `GoogleDiff` (the only script) |
 | `data-engineering/newdata_age.txt` | R code for `AgeScoreDiff` |
+| `data-engineering/export_team_ages.R` | writes `data/team_ages.csv` (mean squad ages), used to re-estimate the optimal age inside each fold |
 | `data-engineering/new_variables_test.ipynb` | tests the four new variables with un-tuned models |
 | `data-exploration/data_exploration.ipynb` | descriptive analysis |
 | `models/models.ipynb` | all models with default settings, honest vs apparent error |
@@ -57,7 +58,8 @@ differences *team − opponent*.
 | `winner-model/winner_model.ipynb` | comparison of all models, paired bootstrap, the lasso in detail |
 | `figures/` | every figure, file name prefixed by its notebook |
 | `tables/` | every table as `.csv` and as LaTeX (`\input{tables/<name>.tex}`, needs `booktabs`) |
-| `reports/overleaf/` | report (`main.tex`, `references.bib`, copies of `figures/` and `tables/`); `reports/overleaf.zip` uploads straight to Overleaf |
+| `data-engineering/build_extended_dataset.ipynb` | builds the host-distance, squad-age and Elo covariates (`data/EuroTraining_Final.csv`, `data/EuroTest_Final.csv`) |
+| `Dockerfile`, `run_all.sh` | rerun the whole analysis in one command (see below) |
 
 R² is exported in separate tables and is not used in the plots:
 - `models_default_r2`
@@ -65,7 +67,24 @@ R² is exported in separate tables and is not used in the plots:
 - `winner_r2_all_models`
 - `catboost_rescue_r2`
 
+Robustness checks (`winner_model.ipynb`, section 4.6c): `winner_rq3_feature_sets` (lasso/ridge with course covariates only vs all nine, and with the optimal age estimated per fold), conditional Pearson dispersion and within-match residual correlation. Per-year CatBoost vs lasso: `winner_per_year_catboost_vs_lasso`.
+
 ## How to run
+
+### With Docker (R 4.6.2 + Python 3.13, everything in one command)
+
+```bash
+docker build -t euro-ml .
+docker run --rm -v "$PWD":/app euro-ml      # runs run_all.sh: R squad ages, then all notebooks in order
+```
+
+Results are written into the mounted folder (`figures/`, `tables/`, executed notebooks). Without
+Docker, `JUPYTER="uv run jupyter" bash run_all.sh` does the same with a local R. Not included: the
+`build_extended_dataset.ipynb` notebook (it geocodes live with Nominatim and uses a local Windows path;
+its output `data/EuroTraining_Final.csv` is cached) and `correlated_variables/` (needs helper
+modules that are not in the repository).
+
+### With uv
 
 ```bash
 uv sync                                    # Python 3.13, see pyproject.toml / uv.lock
@@ -80,8 +99,8 @@ uv run jupyter nbconvert --to notebook --execute --inplace tuning-models/catboos
 uv run jupyter nbconvert --to notebook --execute --inplace winner-model/winner_model.ipynb
 ```
 
-`winner_model.ipynb` reads the prediction files written by `models` and `tuning_models`. After
-a rerun, copy `figures/` and `tables/` into `reports/overleaf/`.
+`winner_model.ipynb` reads the prediction files written by `models` and `tuning_models`. The report
+(LaTeX) uses `figures/` and `tables/` directly.
 
 ## Covariates
 

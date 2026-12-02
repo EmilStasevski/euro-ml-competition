@@ -1,4 +1,4 @@
-held_out,inner_deviance,n_estimators,learning_rate,max_depth,reg_lambda
+Held-out Euro,inner deviance,n estimators,learning rate,max depth,reg lambda
 2004,1.07,50,0.1,1,10
 2008,1.064,50,0.1,1,10
 2012,1.091,150,0.1,1,1

@@ -1,4 +1,4 @@
-held_out,inner_deviance,iterations,learning_rate,depth,l2_leaf_reg
+Held-out Euro,inner deviance,iterations,learning rate,depth,l2 leaf reg
 2004,1.072,100,0.03,2,10
 2008,1.061,100,0.03,2,10
 2012,1.098,300,0.03,2,10

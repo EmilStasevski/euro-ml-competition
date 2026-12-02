@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\caption{Lasso, tuned gradient boosting (GB) and tuned CatBoost per held-out Euro: Poisson deviance, difference CatBoost $-$ lasso in deviance and MAE with 95\% bootstrap interval over the matches of that Euro (positive = CatBoost worse), and $R^2$.}
+\label{tab:winner_per_year_catboost_vs_lasso}
+\begin{tabular}{lrrrrllrr}
+\toprule
+Euro & Matches & Dev. lasso & Dev. GB & Dev. CatBoost & Dev. Cat $-$ lasso & MAE Cat $-$ lasso & $R^2$ lasso & $R^2$ CatBoost \\
+\midrule
+2004 & 31 & 1.122 & 1.086 & 1.124 & +0.002 [-0.070, +0.087] & +0.002 [-0.037, +0.043] & 0.101 & 0.099 \\
+2008 & 31 & 1.137 & 1.148 & 1.164 & +0.028 [-0.030, +0.083] & +0.016 [-0.015, +0.045] & 0.060 & 0.032 \\
+2012 & 31 & 0.963 & 0.975 & 0.992 & +0.029 [-0.034, +0.097] & +0.029 [-0.012, +0.071] & 0.154 & 0.105 \\
+2016 & 51 & 1.115 & 1.148 & 1.210 & +0.095 [+0.040, +0.160] & +0.072 [+0.039, +0.108] & 0.066 & -0.079 \\
+2020 & 51 & 1.077 & 1.089 & 1.107 & +0.031 [-0.009, +0.068] & +0.018 [-0.006, +0.040] & 0.148 & 0.119 \\
+2024 & 51 & 0.911 & 0.939 & 0.932 & +0.020 [-0.014, +0.053] & +0.009 [-0.012, +0.028] & 0.104 & 0.081 \\
+2004--2020 & 195 & 1.085 & 1.095 & 1.127 & +0.042 [+0.016, +0.070] & +0.031 [+0.015, +0.046] & 0.117 & 0.063 \\
+all & 246 & 1.049 & 1.063 & 1.087 & +0.038 [+0.016, +0.061] & +0.026 [+0.013, +0.039] & 0.115 & 0.067 \\
+\bottomrule
+\end{tabular}
+\end{table}

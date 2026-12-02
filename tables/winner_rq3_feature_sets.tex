@@ -1,0 +1,16 @@
+\begin{table}[htbp]
+\caption{Penalised Poisson GLMs with different covariate sets (nested leave-one-Euro-out, 246 matches): pooled MAE, deviance and $R^2$, and difference in deviance to the lasso with the course covariates with 95\% paired bootstrap interval (positive = worse).}
+\label{tab:winner_rq3_feature_sets}
+\begin{tabular}{lrrrl}
+\toprule
+Model & MAE & Deviance & $R^2$ & Dev. $-$ course lasso \\
+\midrule
+Lasso, course covariates & 0.819 & 1.045 & 0.121 & reference \\
+Lasso, course + Elo & 0.820 & 1.048 & 0.118 & +0.003 [-0.001, +0.008] \\
+Lasso, all nine (main comparison) & 0.819 & 1.049 & 0.115 & +0.004 [-0.002, +0.011] \\
+Lasso, all nine, age optimum per fold & 0.820 & 1.050 & 0.113 & +0.005 [-0.005, +0.015] \\
+Ridge, course covariates & 0.822 & 1.047 & 0.119 & +0.002 [-0.006, +0.010] \\
+Ridge, all nine (main comparison) & 0.821 & 1.047 & 0.117 & +0.002 [-0.012, +0.014] \\
+\bottomrule
+\end{tabular}
+\end{table}
