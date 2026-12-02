@@ -156,7 +156,9 @@ capital to the match city:
 
 $$D_{\text{team}} = d(\text{Capital}_{\text{team}}, \text{HostCity}), \qquad D_{\text{opp}} = d(\text{Capital}_{\text{opp}}, \text{HostCity})$$
 
-$$\text{HostDifference} = D_{\text{opp}} - D_{\text{team}}, \qquad \text{HostDifference\_1000} = \frac{\text{HostDifference}}{1000}$$
+$$\text{HostDifference} = D_{\text{opp}} - D_{\text{team}}$$
+
+The covariate `HostDifference_1000` is `HostDifference` divided by 1000, i.e. measured in 1000 km.
 
 A positive value means the opponent travels farther, which is an advantage for the team. A
 negative value means the team travels farther. Dividing by 1000 puts the variable on a scale
