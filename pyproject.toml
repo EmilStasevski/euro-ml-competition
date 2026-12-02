@@ -1,7 +1,7 @@
 [project]
 name = "euro-ml"
 version = "0.1.0"
-description = "ML battle football: predicting UEFA Euro goals with Poisson GLMs, GAMs, forests and boosting"
+description = "ML battle football: predicting UEFA Euro goals with Poisson GLMs, penalised GLMs, random forests and boosting"
 readme = "README.md"
 requires-python = ">=3.11,<3.14"
 dependencies = [
@@ -15,6 +15,7 @@ dependencies = [
     "xgboost>=2.1",
     "catboost>=1.2.7",
     "pytrends>=4.9",
+    "geopy==2.5.0",
 ]
 
 [dependency-groups]

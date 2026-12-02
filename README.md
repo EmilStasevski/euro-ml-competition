@@ -59,6 +59,7 @@ differences *team − opponent*.
 | `figures/` | every figure, file name prefixed by its notebook |
 | `tables/` | every table as `.csv` and as LaTeX (`\input{tables/<name>.tex}`, needs `booktabs`) |
 | `data-engineering/build_extended_dataset.ipynb` | builds the host-distance, squad-age and Elo covariates (`data/EuroTraining_Final.csv`, `data/EuroTest_Final.csv`) |
+| `correlated_variables/` | side study: institution and football-culture variables (correlate with GDP, no gain); not reproducible from this repository |
 | `Dockerfile`, `run_all.sh` | rerun the whole analysis in one command (see below) |
 
 R² is exported in separate tables and is not used in the plots:
@@ -80,8 +81,8 @@ docker run --rm -v "$PWD":/app euro-ml      # runs run_all.sh: R squad ages, the
 
 Results are written into the mounted folder (`figures/`, `tables/`, executed notebooks). Without
 Docker, `JUPYTER="uv run jupyter" bash run_all.sh` does the same with a local R. Not included: the
-`build_extended_dataset.ipynb` notebook (it geocodes live with Nominatim and uses a local Windows path;
-its output `data/EuroTraining_Final.csv` is cached) and `correlated_variables/` (needs helper
+`build_extended_dataset.ipynb` notebook (it downloads external data and geocodes live with Nominatim;
+its output `data/EuroTraining_Final.csv` is cached; run it from the repository with `uv run jupyter lab`) and `correlated_variables/` (needs helper
 modules that are not in the repository).
 
 ### With uv
